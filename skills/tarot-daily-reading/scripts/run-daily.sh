@@ -1,7 +1,7 @@
 #!/bin/sh
 # Cron entry point (07:00): update the repository, write today's reading in a Claude session, then back up
 # content/. Cron's environment is minimal, so set PATH here: claude and rclone are in /usr/local/bin, gh in /usr/bin.
-export PATH=/usr/local/bin:/opt/venv/bin:/usr/bin:/bin
+export PATH="$HOME/.local/bin:/usr/local/bin:/opt/venv/bin:/usr/bin:/bin"
 SCRIPTS=$(dirname "$(readlink -f "$0")")
 log() { echo "$(date '+%F %T') $*"; }
 # Settings (settings.env, settings.local.env): SOWER_DAILY_DIR for the failure logs, SOWER_CLAUDE_DIR to start in.
