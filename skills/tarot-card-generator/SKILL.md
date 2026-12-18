@@ -145,6 +145,11 @@ Rules for the scene text:
   | "sound rings spreading from her" (with a sun or moon in the scene) | the rings drawn around the sun | leave the rings out, or the sun/moon out |
   | "the right half of the valley hidden in mist" | no mist; FLUX ignores half-frame layout instructions (0 of 50 renders, 2026-10-01) | accept without, or add the mist with § Repair |
   | an old man, no eyewear named | sometimes modern-looking glasses | check the face; remove with § Repair |
+  | "oyster shells" on a heap | white pebbles or petals that read as stones | leave them out |
+  | "rotting yellow straw" in a heap | a yellow haystack | "dark brown rotting kitchen scraps and earth" |
+  | "dark rotting earth" alone | glittering black coal | "dark brown rotting kitchen scraps and earth" |
+  | "apple cores" | orange beetle-like blobs | "cabbage leaves and carrot tops" |
+  | two figures with two separate actions (one tips a basket, one digs into a barrow) | the roles swap between seeds, and the barrow fills with greens (The Midden, 24 renders, 2026-12-17) | one figure, one action |
 - **Expect more renders for content the style LoRA has not seen.** Its training images are mostly one figure outdoors with one object and a sun or moon above; such scenes land in 1–4 renders. Indoor close-ups lit by a tiny source, transparency or refraction, and precise two-handed actions took 12–21 renders. Tell the user up front when a scene is in that class.
 
 **DALL-E 3 prompt (fallback only).** Generate this ONLY when the local pipeline
