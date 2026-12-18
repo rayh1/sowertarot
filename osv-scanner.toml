@@ -9,3 +9,21 @@
 # id = "GHSA-xxxx-xxxx-xxxx"
 # ignoreUntil = 2027-01-31
 # reason = "Why the risk is accepted, who decided it, and when."
+
+# css-what 7.0.0 (via astro -> svgo 4.1.0 -> css-select 6): deeply nested selectors overflow the parser's
+# stack when parsing or serialising, and raw CSS delimiters pass through into re-emitted selectors.
+# The fix, 8.1.0, is a major version that no svgo release accepts yet (svgo 4.1.0 needs ^7).
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-03-18
+reason = "css-what only parses the repository's own SVGs at build time; no outside input reaches it. Accepted by the project owner 2026-12-18 until svgo allows css-what 8."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-03-18
+reason = "css-what re-emits raw CSS delimiters from untrusted selector text (CSS injection); here it only sees selectors in the repository's own SVGs at build time. Accepted by the project owner 2026-12-18 until svgo allows css-what 8."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-03-18
+reason = "Stack overflow when serialising deeply nested selectors, like GHSA-2xp8-p559-r942; accepted by the project owner 2026-12-18 until svgo allows css-what 8."
