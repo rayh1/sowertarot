@@ -151,6 +151,10 @@ def main():
         "--plume-clear",
         help="plume: mask (white) of drawn smoke to paint out first, so only the moving plume shows",
     )
+    ap.add_argument(
+        "--save-raw",
+        help="also write the unframed frames (f0000.png...) to this folder, to layer with other effects (layer.py)",
+    )
     a = ap.parse_args()
     rng = np.random.default_rng(a.seed)
     T = a.frames
@@ -235,6 +239,9 @@ def main():
         out = px.copy()
         out[y0:y1] = out[y0:y1] * (1 - al) + colour * al
         frame = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+        if a.save_raw:
+            os.makedirs(a.save_raw, exist_ok=True)
+            frame.save(os.path.join(a.save_raw, f"f{f:04d}.png"))
         interior = cover_resize(frame, ir - il, ib - it).crop(
             (0, 0, ir - il, banner_top - it)
         )
@@ -395,6 +402,9 @@ def plume_main(a, rng, T):
         al = (alpha * a.opacity)[..., None]
         out = px * (1 - al) + colour * al
         frame = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+        if a.save_raw:
+            os.makedirs(a.save_raw, exist_ok=True)
+            frame.save(os.path.join(a.save_raw, f"f{f:04d}.png"))
         interior = cover_resize(frame, ir - il, ib - it).crop(
             (0, 0, ir - il, banner_top - it)
         )

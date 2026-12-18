@@ -151,6 +151,10 @@ def main():
         default=0.25,
         help="pendulum: phase lag in radians from pivot to lowest point, so the thread bends slightly",
     )
+    ap.add_argument(
+        "--save-raw",
+        help="also write the unframed frames (f0000.png...) to this folder, to layer with other effects (layer.py)",
+    )
     a = ap.parse_args()
     T = a.frames
 
@@ -285,6 +289,9 @@ def main():
         region = reach[ys][..., None]
         out[ys] = np.where(region, bg[ys] * (1 - al) + col * al, base[ys])
         frame = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+        if a.save_raw:
+            os.makedirs(a.save_raw, exist_ok=True)
+            frame.save(os.path.join(a.save_raw, f"f{f:04d}.png"))
         interior = cover_resize(frame, ir - il, ib - it).crop(
             (0, 0, ir - il, banner_top - it)
         )
