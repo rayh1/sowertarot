@@ -4,9 +4,12 @@
 __pycache__
 node_modules
 target
-build
+# Build output and Gradle caches at any depth (an Android project's live in android/).
+**/build
+**/.gradle
 .dart_tool
 .ruff_cache
 .pytest_cache
+.mypy_cache
 work/
 tools/animate/batch/

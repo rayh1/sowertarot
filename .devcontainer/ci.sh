@@ -2,8 +2,9 @@
 # Run the project's checks the way CI does, on any host with Docker: build the dev-container image
 # from the working tree with the pins in .devcontainer/.env, start the services of
 # .devcontainer/compose.extra.yaml when it declares any, run .devcontainer/check.sh in a fresh
-# container from that image, and remove the image and the services again, pass or fail. The exit
-# code is check.sh's. Nothing is mounted from the host and the build cache is left alone.
+# container from that image, and remove the image and the services again, pass or fail: their
+# volumes, and the images compose built for services with `build:` and no `image:`. The exit code is
+# check.sh's. Nothing is mounted from the host and the build cache is left alone.
 #
 # The run id names everything this script creates (image `ci-<id>`, compose project `ci-<id>`):
 # $GITHUB_RUN_ID in CI, `local-<pid>` otherwise.
@@ -34,7 +35,7 @@ cleanup() {
   local rc=$?
   trap - EXIT
   if [ "$services" = 1 ]; then
-    docker compose -f "$extra" -p "$name" down -v || true
+    docker compose -f "$extra" -p "$name" down -v --rmi local || true
   fi
   docker image rm "$name" > /dev/null 2>&1 || true
   exit "$rc"
@@ -49,7 +50,8 @@ docker build -f .devcontainer/Dockerfile --label tdp-ci -t "$name" "${build_args
 network=()
 if [ -f "$extra" ] && grep -qvE '^[[:space:]]*(#|$)' "$extra"; then
   services=1
-  docker compose -f "$extra" -p "$name" down -v
+  # Clears what an earlier, killed run under the same id left, so `up` builds afresh.
+  docker compose -f "$extra" -p "$name" down -v --rmi local
   docker compose -f "$extra" -p "$name" up -d --wait
   network=(--network "${name}_default")
 fi

@@ -95,6 +95,13 @@ if any OSV_SCANNER_SHA256_AMD64 OSV_SCANNER_SHA256_ARM64; then
   done
 fi
 
+if any MAESTRO_SHA256; then
+  v=$(pin MAESTRO_VERSION)
+  # One zip for amd64 and arm64.
+  fetch "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${v}/checksums_sha256.txt" "$work/sums"
+  hashes[MAESTRO_SHA256]=$(listed "$work/sums" "maestro.zip")
+fi
+
 if any MAVEN_SHA256; then
   v=$(pin MAVEN_VERSION)
   url="https://archive.apache.org/dist/maven/maven-${v%%.*}/${v}/binaries/apache-maven-${v}-bin.tar.gz"
